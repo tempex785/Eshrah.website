@@ -1,4 +1,4 @@
-import heroImage from '../../assets/images/1000022045-removebg-preview.png';
+import heroImage from '../../assets/images/hero-doctor.webp';
 import { Page } from '../../App';
 import { motion } from 'motion/react';
 
@@ -89,6 +89,9 @@ export default function Hero({ onNavigate, isLoggedIn }: HeroProps) {
           <div className="relative w-full flex justify-center lg:justify-start items-end z-10 lg:h-full lg:pl-16">
             <img
               src={heroImage}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               alt="دكتور محمد صبحي"
               className="w-full max-w-[650px] lg:max-w-none lg:w-auto h-auto lg:h-[125%] xl:h-[155%] object-contain object-bottom lg:object-left-bottom mix-blend-normal transform lg:translate-x-16 xl:translate-x-28 [mask-image:linear-gradient(to_bottom,black_85%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_85%,transparent_100%)]"
             />

@@ -1,4 +1,5 @@
 import { useLanguage } from '../../context/LanguageContext';
+import { optimizedImage, imageFallback } from '../../lib/images';
 import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { supabase } from '../../lib/supabase';
@@ -69,7 +70,10 @@ export default function Grades() {
           >
             <div className="w-full aspect-[4/3] sm:aspect-[4/3.5] rounded-3xl overflow-hidden shadow-md">
               <img
-                src={sem.image || null}
+                src={optimizedImage(sem.image, 640)}
+                onError={imageFallback(sem.image)}
+                loading="lazy"
+                decoding="async"
                 alt={sem.title}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
