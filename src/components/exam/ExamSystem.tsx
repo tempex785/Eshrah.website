@@ -1,4 +1,5 @@
 import toast from "react-hot-toast";
+import { optimizedImage, imageFallback } from '../../lib/images';
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
 import { FileText, CheckCircle2, Clock, AlertCircle, Flag, ArrowRight, ArrowLeft, Loader2, CheckCircle, XCircle } from 'lucide-react';
@@ -401,7 +402,10 @@ export default function ExamSystem({ exam, onClose, onComplete }: ExamSystemProp
           {q?.image_url && (
             <div className="mb-10 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 p-2 shadow-inner">
               <img
-                src={q.image_url}
+                src={optimizedImage(q.image_url, 1200, 82)}
+                onError={imageFallback(q.image_url)}
+                loading="lazy"
+                decoding="async"
                 alt="Question Reference"
                 className="w-full max-h-[400px] object-contain rounded-xl mix-blend-multiply dark:mix-blend-normal"
               />

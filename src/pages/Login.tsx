@@ -2,7 +2,7 @@ import { Phone, Lock, Eye, EyeOff } from 'lucide-react';
 import AuthLayout from '../components/layout/AuthLayout';
 import { Page } from '../App';
 import React, { useState } from 'react';
-import medicalAuthUrl from '../assets/images/medical_auth_vertical_text_1781667535732.jpg';
+import medicalAuthUrl from '../assets/images/medical-auth.webp';
 import { useLanguage } from '../context/LanguageContext';
 import { supabase } from '../lib/supabase';
 import toast from 'react-hot-toast';

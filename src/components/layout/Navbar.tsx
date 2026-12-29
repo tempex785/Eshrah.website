@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import eshrahLogo from '../../assets/images/1000120013-removebg-preview.png';
+import eshrahLogo from '../../assets/images/eshrah-logo-mask.webp';
 import { Menu, LogIn, UserPlus, Sun, Moon, X, Home, LogOut, User, BookOpen, Atom, Dna, ShieldCheck, Bell, Search, Wallet } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { Page } from '../../App';

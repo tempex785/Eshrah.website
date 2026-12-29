@@ -68,7 +68,7 @@ export default function App() {
   const [userSemester, setUserSemester] = useState<string>(() => {
     return localStorage.getItem('app_user_semester') || 'Semester 1';
   });
-  const [showSplash, setShowSplash] = useState(true);
+  const [showSplash, setShowSplash] = useState(() => !sessionStorage.getItem('eshrah_splash_seen'));
   const [fadeSplash, setFadeSplash] = useState(false);
   const [isAppLoading, setIsAppLoading] = useState(true);
 
@@ -143,6 +143,7 @@ export default function App() {
   }, [navigate]);
 
   const handleSplashFinish = () => {
+    sessionStorage.setItem('eshrah_splash_seen', '1');
     setFadeSplash(true);
     setTimeout(() => {
       setShowSplash(false);

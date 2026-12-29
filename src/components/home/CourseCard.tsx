@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { optimizedImage, imageFallback } from '../../lib/images';
 import { PlayCircle, Video, FileText, CheckSquare, CalendarDays, Eye, Pin, Folder, UserPlus, CheckCircle2 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { CourseData } from '../../App';
@@ -117,7 +118,7 @@ export default function CourseCard({
       {/* Image & Top Ribbon */}
       <div className="relative">
         <div className="w-full aspect-[4/3]">
-          <img src={course.image || 'https://images.unsplash.com/photo-1532012197267-da84d127e765?q=80&w=800&auto=format&fit=crop'} className="w-full h-full object-cover" alt={course.title} />
+          <img src={optimizedImage(course.image || 'https://images.unsplash.com/photo-1532012197267-da84d127e765?q=80&w=800&auto=format&fit=crop', 640)} onError={imageFallback(course.image)} loading="lazy" decoding="async" className="w-full h-full object-cover" alt={course.title} />
         </div>
         <div
           className={`absolute top-0 right-0 ${badgeColor} text-white font-bold px-8 py-1.5 transform rotate-45 translate-x-8 translate-y-5 shadow-md`}

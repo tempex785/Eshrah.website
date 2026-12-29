@@ -1,4 +1,5 @@
 import toast from "react-hot-toast";
+import { optimizedImage, imageFallback } from '../lib/images';
 import ExamSystem from '../components/exam/ExamSystem';
 import React, { useState, useEffect } from 'react';
 import { CheckCircle2, Clock, Flag, AlertCircle, Check, ArrowRight, ArrowLeft, 
@@ -1149,10 +1150,12 @@ export default function CourseDetails({ course, isLoggedIn, onNavigate }: Course
             <div className="bg-white dark:bg-[#151b23] rounded-3xl shadow-2xl border border-gray-100 dark:border-[#202936] overflow-hidden">
               <div className="relative p-3 pb-0">
                 <img
-                  src={
+                  src={optimizedImage(
                     course?.image ||
-                    'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800&auto=format&fit=crop'
-                  }
+                    'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800&auto=format&fit=crop', 720)}
+                  onError={imageFallback(course?.image)}
+                  loading="lazy"
+                  decoding="async"
                   alt={course?.title || 'كورس'}
                   className="w-full h-56 object-cover rounded-2xl"
                 />

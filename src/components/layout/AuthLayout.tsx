@@ -17,7 +17,7 @@ export default function AuthLayout({ children, imageTitle, imageUrl }: Props) {
       {/* Image Side */}
       <div className="w-full md:w-1/2 relative bg-[#0b121c] hidden md:flex flex-col items-center justify-center p-0 border-l border-gray-100 dark:border-slate-800">
         <div className="relative z-10 w-full h-full flex items-center justify-center overflow-hidden">
-          <img src={imageUrl} alt={imageTitle} className="w-full h-full object-cover" />
+          <img src={imageUrl} alt={imageTitle} loading="eager" fetchPriority="high" decoding="async" className="w-full h-full object-cover" />
         </div>
       </div>
     </div>

@@ -2,7 +2,7 @@ import { User, Phone, ChevronDown, Lock, Eye, EyeOff, MapPin, Mail } from 'lucid
 import AuthLayout from '../components/layout/AuthLayout';
 import { Page } from '../App';
 import React, { useState, useEffect, useRef } from 'react';
-import medicalAuthUrl from '../assets/images/medical_auth_vertical_text_1781667535732.jpg';
+import medicalAuthUrl from '../assets/images/medical-auth.webp';
 import { useLanguage } from '../context/LanguageContext';
 import { supabase } from '../lib/supabase';
 import toast from 'react-hot-toast';

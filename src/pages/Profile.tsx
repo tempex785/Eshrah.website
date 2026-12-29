@@ -1,4 +1,5 @@
 import toast from "react-hot-toast";
+import { optimizedImage, imageFallback } from '../lib/images';
 import React, { useState, useEffect } from 'react';
 import fpPromise from '@fingerprintjs/fingerprintjs';
 import { Award, CheckCircle2, XCircle, LayoutList, 
@@ -770,7 +771,10 @@ export default function Profile({ onNavigate }: ProfileProps) {
                             className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-700 hover:shadow-md transition-all"
                           >
                             <img
-                              src={course.image || null}
+                              src={optimizedImage(course.image, 640)}
+                              onError={imageFallback(course.image)}
+                              loading="lazy"
+                              decoding="async"
                               alt={course.title}
                               className="w-full h-40 object-cover"
                             />
@@ -1128,7 +1132,10 @@ export default function Profile({ onNavigate }: ProfileProps) {
                         className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-700 hover:shadow-md transition-all"
                       >
                         <img
-                          src={course.image || null}
+                          src={optimizedImage(course.image, 640)}
+                              onError={imageFallback(course.image)}
+                              loading="lazy"
+                              decoding="async"
                           alt={course.title}
                           className="w-full h-40 object-cover"
                         />

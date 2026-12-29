@@ -1,4 +1,5 @@
 import { BookOpen, FolderOpen } from 'lucide-react';
+import { optimizedImage, imageFallback } from '../lib/images';
 import { CourseData, Page } from '../App';
 import { useLanguage } from '../context/LanguageContext';
 import { useState, useEffect } from 'react';
@@ -147,7 +148,10 @@ export default function MyCourses({ onNavigate, userSemester }: MyCoursesProps) 
               className="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-lg border border-gray-100 dark:border-slate-700 hover:shadow-xl transition-all"
             >
               <img
-                src={course.image || null}
+                src={optimizedImage(course.image, 720)}
+                onError={imageFallback(course.image)}
+                loading="lazy"
+                decoding="async"
                 alt={course.title}
                 className="w-full h-56 object-cover transform transition-transform duration-700 group-hover:scale-105"
               />
