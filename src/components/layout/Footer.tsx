@@ -1,5 +1,5 @@
-import eshrahLogo from '../../assets/images/1000120013-removebg-preview.png';
-import madeByLogo from '../../assets/images/1000120216-removebg-preview.png';
+import eshrahLogo from '../../assets/images/eshrah-logo-mask.webp';
+import madeByLogo from '../../assets/images/made-by.webp';
 import { motion } from 'motion/react';
 import { Facebook, Instagram, Youtube, Send, Music2, HelpCircle } from 'lucide-react';
 import { Page } from '../../App';
@@ -149,7 +149,9 @@ export default function Footer({ onNavigate }: Props) {
           </p>
           <img 
             src={madeByLogo} 
-            alt="صنع بواسطة" 
+            alt="صنع بواسطة"
+            loading="lazy"
+            decoding="async"
             className="w-24 sm:w-32 h-auto object-contain mt-4 drop-shadow-sm hover:scale-105 transition-transform duration-300"
           />
           <div className="flex items-center gap-2 mt-2 text-sm font-medium text-burgundy-200 dark:text-slate-400">
