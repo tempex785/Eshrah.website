@@ -32,19 +32,20 @@ export default async function handler(req: any, res: any) {
     }
 
     const now = new Date();
+    const item = itemData as { deadline?: string | null; end_time?: string | null; is_active?: boolean };
 
-    if (isHomework && itemData.deadline) {
-      const deadlineDate = new Date(itemData.deadline);
+    if (isHomework && item.deadline) {
+      const deadlineDate = new Date(item.deadline);
       if (now < deadlineDate) {
         return res.status(400).json({ success: false, message: 'لا يمكن عرض الإجابات الصحيحة قبل انتهاء موعد التسليم.' });
       }
     } else if (!isHomework) {
-      if (itemData.end_time) {
-        const endDate = new Date(itemData.end_time);
+      if (item.end_time) {
+        const endDate = new Date(item.end_time);
         if (now < endDate) {
           return res.status(400).json({ success: false, message: 'لا يمكن عرض الإجابات الصحيحة قبل انتهاء موعد الامتحان.' });
         }
-      } else if (itemData.is_active) {
+      } else if (item.is_active) {
          // Fallback if no end_time is set
          return res.status(400).json({ success: false, message: 'لا يمكن عرض الإجابات الصحيحة لأن الامتحان لا يزال متاحاً.' });
       }
