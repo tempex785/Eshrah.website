@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Hero from './components/home/Hero';
@@ -7,16 +7,16 @@ import Features from './components/home/Features';
 import Grades from './components/home/Grades';
 import TopStudents from './components/home/TopStudents';
 import Footer from './components/layout/Footer';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import CourseDetails from './pages/CourseDetails';
-import MyCourses from './pages/MyCourses';
-import Profile from './pages/Profile';
-import Wallet from './pages/Wallet';
+const Login = lazy(() => import('./pages/Login'));
+const Register = lazy(() => import('./pages/Register'));
+const CourseDetails = lazy(() => import('./pages/CourseDetails'));
+const MyCourses = lazy(() => import('./pages/MyCourses'));
+const Profile = lazy(() => import('./pages/Profile'));
+const Wallet = lazy(() => import('./pages/Wallet'));
 import AlertBanner from './components/ui/AlertBanner';
 import CountdownTimer from './components/ui/CountdownTimer';
-import LiveChat from './components/ui/LiveChat';
-import FAQ from './pages/FAQ';
+const LiveChat = lazy(() => import('./components/ui/LiveChat'));
+const FAQ = lazy(() => import('./pages/FAQ'));
 
 import { Toaster } from 'react-hot-toast';
 import SplashScreen from './components/ui/SplashScreen';
@@ -207,6 +207,7 @@ export default function App() {
           />
 
           <AnimatePresence mode="wait">
+            <Suspense fallback={<div className="flex-1 flex items-center justify-center py-24"><div className="w-10 h-10 border-4 border-burgundy-200 border-t-burgundy-600 rounded-full animate-spin" /></div>}>
             <Routes location={location} key={location.pathname}>
           <Route
             path="/"
@@ -384,12 +385,13 @@ export default function App() {
             }
           />
         </Routes>
+            </Suspense>
       </AnimatePresence>
 
       <FadeInView>
         <Footer onNavigate={handleNavigate} />
       </FadeInView>
-      <LiveChat isLoggedIn={isLoggedIn} />
+      <Suspense fallback={null}><LiveChat isLoggedIn={isLoggedIn} /></Suspense>
     </div>
     )}
     </>
