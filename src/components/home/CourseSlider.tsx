@@ -10,7 +10,7 @@ interface CourseSliderProps {
   isLoggedIn: boolean;
   setShowAuthModal: (show: boolean) => void;
   hasSubscription: (courseId: string) => boolean;
-  t: (key: string) => string;
+  t: (key: never) => string;
 }
 
 export default function CourseSlider({
