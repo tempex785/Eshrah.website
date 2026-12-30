@@ -103,7 +103,7 @@ export default function ExamSystem({ exam, onClose, onComplete }: ExamSystemProp
       }
     } catch (err) {
       console.error(err);
-      toast.error('عذراً، حدث خطأ أثناء الاتصال بالخادم: ' + String(err.message || err) + ' | ' + window.location.pathname);
+      toast.error('عذراً، حدث خطأ أثناء الاتصال بالخادم: ' + String(err instanceof Error ? err.message : err) + ' | ' + window.location.pathname);
     }
     setIsReviewLoading(false);
   };
