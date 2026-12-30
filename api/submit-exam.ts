@@ -45,24 +45,25 @@ export default async function handler(req: any, res: any) {
     
     // Validate time window
     const now = new Date();
-    
+    const item = itemInfo as unknown as { deadline?: string | null; start_time?: string | null; end_time?: string | null };
+
     if (isHomework) {
-      if (itemInfo.deadline) {
-        const deadlineDate = new Date(itemInfo.deadline);
+      if (item.deadline) {
+        const deadlineDate = new Date(item.deadline);
         if (now > deadlineDate) {
           return res.status(400).json({ success: false, message: 'عذراً، لقد انتهى موعد التسليم.' });
         }
       }
     } else {
-      if (itemInfo.start_time) {
-        const startDate = new Date(itemInfo.start_time);
+      if (item.start_time) {
+        const startDate = new Date(item.start_time);
         if (now < startDate) {
           return res.status(400).json({ success: false, message: 'عذراً، لم يبدأ هذا الامتحان بعد.' });
         }
       }
       
-      if (itemInfo.end_time) {
-        const endDate = new Date(itemInfo.end_time);
+      if (item.end_time) {
+        const endDate = new Date(item.end_time);
         if (now > endDate) {
           return res.status(400).json({ success: false, message: 'عذراً، لقد انتهى وقت هذا الامتحان.' });
         }

@@ -15,9 +15,10 @@ import {
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useWallet } from '../hooks/useWallet';
+import type { Page } from '../App';
 
 interface WalletProps {
-  onNavigate: (page: string) => void;
+  onNavigate: (page: Page) => void;
 }
 
 export default function Wallet({ onNavigate }: WalletProps) {

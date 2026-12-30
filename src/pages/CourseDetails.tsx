@@ -1,5 +1,6 @@
 import toast from "react-hot-toast";
 import { optimizedImage, imageFallback } from '../lib/images';
+import { sanitizeHtml } from '../lib/sanitizeHtml';
 import ExamSystem from '../components/exam/ExamSystem';
 import React, { useState, useEffect } from 'react';
 import { CheckCircle2, Clock, Flag, AlertCircle, Check, ArrowRight, ArrowLeft, 
@@ -193,7 +194,7 @@ export default function CourseDetails({ course, isLoggedIn, onNavigate }: Course
           const fetchSchedules = supabase.from('schedules').select('*').eq('course_id', course.id).eq('is_active', true);
           const fetchWeekly = supabase.from('weekly_schedules').select('*').eq('course_id', course.id).order('day_of_week', { ascending: true });
           
-          const fetchModulesRPC = supabase.rpc('get_secure_course_modules', { p_course_id: course.id }).catch(() => ({ data: null, error: true }));
+          const fetchModulesRPC = Promise.resolve(supabase.rpc('get_secure_course_modules', { p_course_id: course.id })).catch(() => ({ data: null, error: true }));
 
           const [
             attemptsRes,
@@ -383,9 +384,9 @@ export default function CourseDetails({ course, isLoggedIn, onNavigate }: Course
     let completed = 0;
 
     dbSubjects.forEach((subject) => {
-      subject.modules.forEach((module) => {
+      subject.modules.forEach((module: any) => {
         if (module.items) {
-          module.items.forEach((item) => {
+          module.items.forEach((item: any) => {
             total++;
             if (
               item.isExam ||
@@ -458,7 +459,7 @@ export default function CourseDetails({ course, isLoggedIn, onNavigate }: Course
     if (content.includes('<iframe') || content.includes('<a ') || content.includes('<video')) {
       return (
         <div
-          dangerouslySetInnerHTML={{ __html: content }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHtml(content) }}
           className="prose dark:prose-invert max-w-none"
         />
       );
@@ -926,7 +927,7 @@ export default function CourseDetails({ course, isLoggedIn, onNavigate }: Course
               <div className="space-y-4">
                 {subjects
                   .find((s) => s.id === selectedSubject)
-                  ?.modules.map((module, idx) => (
+                  ?.modules.map((module: any, idx: number) => (
                     <div
                       key={idx}
                       className={`border rounded-xl overflow-hidden transition-all duration-300 ${openModule === idx ? 'border-burgundy-600 shadow-lg shadow-red-900/10' : 'border-slate-200 dark:border-slate-800'}`}
