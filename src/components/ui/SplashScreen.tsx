@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useCallback } from 'react';
 
 // يمكنك استبدال هذا المسار بمسار الفيديو الخاص بك أو رفعه في مجلد assets
 // import splashVideo from '../../assets/splash.mp4'; 
@@ -11,31 +11,41 @@ interface SplashScreenProps {
 
 export default function SplashScreen({ isFadingOut, onFinish }: SplashScreenProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const finishedRef = useRef(false);
+
+  // The splash must never trap the user: finish on video end, on any video
+  // error/stall, on autoplay rejection, on tap, or after a hard 3s cap —
+  // whichever comes first. Previously it only finished on `onEnded`, so a
+  // slow/blocked splash.mp4 left it covering loaded content indefinitely.
+  const finish = useCallback(() => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    if (onFinish) onFinish();
+  }, [onFinish]);
 
   useEffect(() => {
+    const cap = window.setTimeout(finish, 3000);
     if (videoRef.current) {
-      videoRef.current.play().catch(error => {
-        console.log("Video autoplay failed", error);
-      });
+      videoRef.current.play().catch(() => finish());
     }
-  }, []);
+    return () => window.clearTimeout(cap);
+  }, [finish]);
 
   return (
     <div
       className={`fixed inset-0 z-[9999] flex items-center justify-center bg-white dark:bg-[#0b121c] transition-opacity duration-700 ease-in-out ${
         isFadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
+      onClick={finish}
     >
       <div className="absolute inset-0 w-full h-full">
         <video
           ref={videoRef}
           className="w-full h-full object-cover"
           autoPlay
-          onEnded={() => {
-            setTimeout(() => {
-              if (onFinish) onFinish();
-            }, 1000);
-          }}
+          onEnded={finish}
+          onError={finish}
+          onStalled={finish}
           muted
           playsInline
                     // src={splashVideo} // استخدم هذا السطر عند استيراد فيديو محلي

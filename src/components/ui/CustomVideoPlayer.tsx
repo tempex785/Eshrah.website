@@ -130,7 +130,7 @@ export default function CustomVideoPlayer({ url, onClose }: CustomVideoPlayerPro
       <div className="w-full h-full rounded-2xl overflow-hidden custom-plyr-theme">
         {provider === 'iframe' && (
           <iframe
-            src={videoId || null}
+            src={videoId || undefined}
             className="w-full h-full border-0"
             allowFullScreen
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
